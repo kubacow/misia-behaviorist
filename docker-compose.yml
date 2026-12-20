@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      # A domain turns on automatic HTTPS; ":80" serves plain HTTP on any host.
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    volumes:
+      - caddy_data:/data # TLS certificates; keep across rebuilds
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

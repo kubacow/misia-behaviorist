@@ -1,0 +1,13 @@
+{$SITE_ADDRESS::80} {
+	root * /srv
+	encode zstd gzip
+
+	# Filenames are not versioned, so browsers must revalidate (cheap 304s)
+	# everything except fonts, which effectively never change.
+	@fonts path *.woff2 *.ttf
+	header Cache-Control "no-cache"
+	header @fonts Cache-Control "public, max-age=2592000"
+	header X-Content-Type-Options "nosniff"
+
+	file_server
+}
