@@ -1,7 +1,0 @@
-services:
-  web:
-    build: .
-    restart: unless-stopped
-    ports:
-      # CasaOS itself occupies port 80, so the site gets its own port.
-      - "${HTTP_PORT:-8090}:80"

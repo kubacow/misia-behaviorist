@@ -1,19 +1,28 @@
 /* ==========================================================================
    Misia – global styles
    Brand colours: #1a5632 (green) and #ffd7df (pink), soft tones,
-   curvy display font (Swanora Velora) for headings.
+   curvy display font (Berkshire Swash) for headings.
    ========================================================================== */
 
 /* ---------- Fonts ---------- */
 
-/* Display font from the repo (used for headings and the logo only).
-   Note: the bundled file is a demo licensed for non-commercial use. */
+/* Display font: Berkshire Swash (SIL Open Font License, see assets/fonts/berkshire-swash/LICENSE).
+   Used for headings, the logo and testimonial names. Regular weight only. */
 @font-face {
-  font-family: "Swanora Velora";
-  src: url("../swanora-velora-font/SwanoraVeloraRegular-BLRwl.ttf") format("truetype");
+  font-family: "Berkshire Swash";
+  src: url("../assets/fonts/berkshire-swash/berkshire-swash-latin-ext-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Berkshire Swash";
+  src: url("../assets/fonts/berkshire-swash/berkshire-swash-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
 /* Body font: Nunito Sans (SIL Open Font License, see assets/fonts/nunito-sans/LICENSE).
@@ -91,7 +100,7 @@
   --color-focus:     var(--green-500);
 
   /* Typography */
-  --font-display: "Swanora Velora", "Georgia", "Times New Roman", serif;
+  --font-display: "Berkshire Swash", "Georgia", "Times New Roman", serif;
   --font-body: "Nunito Sans", "Segoe UI", system-ui, -apple-system,
     "Helvetica Neue", Arial, sans-serif;
 
@@ -270,8 +279,9 @@ a:hover {
 }
 
 /* Horizontal rule: a thin line above a thicker one.
-   Shared by <hr> and the line after .section-title. */
+   Shared by <hr> and the lines beside .section-title. */
 hr,
+.section-title::before,
 .section-title::after {
   height: var(--rule-height);
   border: 0 solid currentColor;
@@ -291,35 +301,8 @@ hr {
   margin-inline: auto;
 }
 
-.container--narrow {
-  width: min(100% - 2 * var(--gutter), var(--container-narrow));
-  margin-inline: auto;
-}
-
 .section {
   padding-block: var(--space-8);
-}
-
-.section--accent  { background-color: var(--accent-100); }
-.section--green { background-color: var(--green-50); }
-.section--sand  { background-color: var(--sand); }
-
-.section--dark {
-  background-color: var(--color-primary);
-  color: var(--accent-100);
-}
-
-.section--dark h1,
-.section--dark h2,
-.section--dark h3,
-.section--dark h4,
-.section--dark a {
-  color: var(--color-accent);
-}
-
-.section__intro {
-  max-width: var(--container-narrow);
-  margin-bottom: var(--space-6);
 }
 
 .grid {
@@ -331,9 +314,6 @@ hr {
 .stack > * + * {
   margin-top: var(--space-4);
 }
-
-.center { text-align: center; }
-.center .section__intro { margin-inline: auto; }
 
 /* ---------- Header ---------- */
 
@@ -354,14 +334,15 @@ hr {
   display: flex;
   align-items: baseline; /* nav text sits on the same line as the logo text */
   justify-content: flex-start;
-  gap: var(--space-7);
-  padding-block: var(--space-3);
+  gap: clamp(var(--space-5), 8vw - 1.75rem, var(--space-7)); /* narrower on tablets, so the header stays on one line */
+  padding-block: var(--space-4) var(--space-2); /* uneven, because the logo sits high on its line; looks centered */
 }
 
 .logo {
   font-family: var(--font-display);
   font-size: 1.75rem;
   line-height: 1;
+  white-space: nowrap;
   color: var(--color-primary);
   text-decoration: none;
 }
@@ -468,7 +449,7 @@ hr {
   /* Cancels the space the display font leaves above capitals,
      so the letters line up with the top of the picture */
   .media-section .section-title {
-    margin-top: -0.25em;
+    margin-top: -0.18em;
   }
 }
 
@@ -493,169 +474,46 @@ hr {
   margin-top: var(--space-1);
 }
 
-/* ---------- Hero ---------- */
-
-.hero {
-  padding-block: var(--space-8) var(--space-9);
-  background:
-    radial-gradient(60% 80% at 85% 20%, var(--accent-300) 0%, transparent 70%),
-    radial-gradient(50% 60% at 10% 90%, var(--green-50) 0%, transparent 70%),
-    var(--color-bg);
-}
-
-.hero__inner {
-  display: grid;
-  gap: var(--space-6);
-  align-items: center;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-}
-
-.hero__lead {
-  font-size: var(--text-lg);
-  color: var(--color-muted);
-  max-width: 34rem;
-}
-
-/* Cut-out pet photos (transparent PNG/WebP) sit on a soft accent-coloured blob */
-.cutout {
-  position: relative;
-  isolation: isolate;
-}
-
-.cutout::before {
-  content: "";
-  position: absolute;
-  inset: 12% 6% 0;
-  z-index: -1;
-  background-color: var(--color-accent);
-  border-radius: var(--radius-blob);
-}
-
-.cutout img {
-  margin-inline: auto;
-  filter: drop-shadow(0 12px 18px rgb(26 86 50 / 0.18));
-}
-
-/* ---------- Buttons ---------- */
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: 0.8em 1.6em;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-primary);
-  color: var(--white);
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color var(--transition), color var(--transition),
-    border-color var(--transition), transform var(--transition);
-}
-
-.button:hover {
-  background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
-  color: var(--white);
-  transform: translateY(-1px);
-}
-
-.button--soft {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--green-900);
-}
-
-.button--soft:hover {
-  background-color: var(--color-accent-strong);
-  border-color: var(--color-accent-strong);
-  color: var(--green-900);
-}
-
-.button--outline {
-  background-color: transparent;
-  color: var(--color-primary);
-}
-
-.button--outline:hover {
-  background-color: var(--color-primary);
-  color: var(--white);
-}
-
-/* ---------- Cards (services, offers) ---------- */
-
-.card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition), transform var(--transition);
-}
-
-.card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-
-.card__icon {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  margin-bottom: var(--space-4);
-  border-radius: var(--radius-blob);
-  background-color: var(--color-accent);
-  color: var(--color-primary);
-}
-
-.card h3 { font-size: var(--text-xl); }
-
-.card__price {
-  margin-top: var(--space-4);
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
 /* ---------- Testimonials ---------- */
 
-.testimonial {
-  position: relative;
-  background-color: var(--color-surface);
+/* Centered name, square pet picture, then the opinion */
+.testimonials {
+  gap: var(--space-7);
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
   border-radius: var(--radius-lg);
-  padding: var(--space-7) var(--space-6) var(--space-5);
-  box-shadow: var(--shadow-sm);
-}
-
-.testimonial::before {
-  content: "\201E"; /* Polish opening quote „ */
-  position: absolute;
-  top: 0.15em;
-  left: var(--space-4);
-  font-family: var(--font-display);
-  font-size: 4rem;
-  line-height: 1;
-  color: var(--color-accent-strong);
-}
-
-.testimonial blockquote {
-  font-style: italic;
+  background-color: var(--accent-100); /* lighter than the page, so it stands out */
 }
 
 .testimonial figcaption {
-  margin-top: var(--space-4);
-  font-weight: 700;
-  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 400; /* the display font has no bold */
+  line-height: var(--leading-tight);
+  text-align: center;
 }
 
-.testimonial figcaption small {
-  display: block;
-  font-weight: 400;
-  color: var(--color-muted);
+.testimonial__image {
+  width: 85%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top; /* crops from the bottom, so ears stay in the picture */
+  margin: var(--space-4) auto;
+  border-radius: var(--radius-md);
 }
+
+/* For photos that look zoomed in: the side padding shrinks the pet
+   and shows more of it, in the same square */
+.testimonial__image--slightly-smaller { padding-inline: 7%; }
+.testimonial__image--smaller { padding-inline: 13%; }
+
+.testimonial blockquote {
+  font-style: italic;
+  text-align: center;
+}
+
+/* Polish quotation marks around the opinion */
+.testimonial blockquote p:first-child::before { content: "\201E"; }
+.testimonial blockquote p:last-child::after { content: "\201D"; }
 
 /* ---------- Contact info (no form) ---------- */
 
@@ -681,34 +539,7 @@ hr {
 
 .contact-list a:hover { text-decoration: underline; }
 
-/* ---------- Small helpers ---------- */
-
-.eyebrow {
-  display: inline-block;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-accent);
-  color: var(--green-900);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.muted { color: var(--color-muted); }
-
-.rounded { border-radius: var(--radius-lg); }
-
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
+/* ---------- Skip link ---------- */
 
 .skip-link {
   position: absolute;
@@ -717,26 +548,68 @@ hr {
   z-index: 100;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
-  background: var(--color-primary);
-  color: var(--white);
+  background: var(--color-accent); /* stands out on the green header */
+  color: var(--green-900);
 }
 
 .skip-link:focus { top: var(--space-4); }
+
+/* Keeps the sticky header from covering the title after using the skip link */
+#main { scroll-margin-top: 10rem; }
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 40rem) {
   .site-header__inner {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--space-2);
+    padding-block: var(--space-3);
   }
 
+  /* Home page only (components.js marks the current page's links):
+     the banner right below already shows the name */
+  .site-header .logo[aria-current="page"] { display: none; }
+
   /* Tighter gaps so the four links fit on one line on most phones */
-  .nav__list { column-gap: var(--space-4); }
+  .nav__list {
+    justify-content: center;
+    column-gap: var(--space-4);
+  }
   .nav__link { font-size: 1rem; }
 
   .section { padding-block: var(--space-7); }
+
+  /* Page title as a green banner that continues from the header.
+     Negative margins cancel the padding of .section and the side gutters. */
+  .ruled-title {
+    justify-content: center;
+    margin: calc(-1 * var(--space-7)) calc(-1 * var(--gutter)) 0;
+    padding: var(--space-6) var(--gutter) var(--space-7);
+    background-color: var(--color-primary);
+    color: var(--color-accent);
+    font-size: clamp(2rem, 12vw, 5rem); /* "Misia Szklarczyk" still fits on one line */
+  }
+
+  /* No paw trails on phones */
+  .ruled-title::before,
+  .ruled-title::after { content: none; }
+
+  .ruled-title + * { margin-top: var(--space-6); }
+
+  /* Centered section titles: a second line on the left balances the right one */
+  .section-title {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .section-title::before { content: ""; }
+
+  .section-title::before,
+  .section-title::after {
+    flex: 1;
+    min-width: var(--space-5); /* long titles wrap instead of squeezing the lines out */
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
