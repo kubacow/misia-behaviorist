@@ -2,12 +2,13 @@
 
 ## Hosting
 
-Needs Docker with the Compose plugin, and ports 80 and 443 open on the server.
+Runs on CasaOS, or any server with Docker and the Compose plugin.
 
 ```sh
-cp .env.example .env            # set SITE_ADDRESS to your domain
 docker compose up -d --build    # run again after every change to the site
 ```
 
-With a domain set, Caddy obtains and renews the HTTPS certificate itself.
-The domain's DNS must already point at the server.
+The site is served over plain HTTP at `http://<server-ip>:8090`. To use another
+port, copy `.env.example` to `.env` and change `HTTP_PORT`.
+
+For a public domain with HTTPS, put a reverse proxy or tunnel in front of that port.
